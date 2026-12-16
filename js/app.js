@@ -572,6 +572,7 @@
         <p>${plural(n, "question")} with saved progress, ${plural(Object.keys(store.stars).length, "star")}.</p>
         <div class="actions">
           <button class="btn" data-act="export">Export progress (.json)</button>
+          <button class="btn" data-act="copyexport">Copy progress</button>
           <label class="btn">Import progress<input type="file" id="imp" accept="application/json,.json" hidden></label>
         </div>
         <h2>Reset</h2>
@@ -649,7 +650,14 @@
       a.href = URL.createObjectURL(blob); a.download = "physio-study-progress-" + dayKey(Date.now()) + ".json";
       document.body.appendChild(a); a.click(); a.remove();
     }
-    if (act === "reset" && confirm("Reset all progress? Your stars are kept.")) { store.q = {}; store.days = {}; save(); toast("Progress reset."); views.settings(); }
+    if (act === "copyexport") {
+      const txt = JSON.stringify(store);
+      Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => toast("Progress copied. Paste it into a file to keep it."), () => toast("Copy was blocked by the browser."));
+    }
+    if (act === "reset") {
+      if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Tap again to confirm reset"; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = "Reset progress"; } }, 4000); return; }
+      store.q = {}; store.days = {}; save(); toast("Progress reset."); views.settings();
+    }
   });
 
   document.addEventListener("keydown", e => {
