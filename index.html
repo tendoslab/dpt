@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physio Study Lab</title>
+<meta name="description" content="First-year physiotherapy study site: questions from semester 1 and 2 notes, tagged by specialty, with progress tracking and spaced review.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141a19" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<aside class="side">
+  <a class="brand" href="#/" aria-label="Physio Study Lab home">
+    <img src="img/favicon.svg" alt="" width="34" height="34">
+    <span><b>Physio Study Lab</b><small>Year 1 · <span id="qcount">0</span> questions</small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/"><span class="ico" aria-hidden="true">⌂</span>Today</a>
+    <a href="#/practice"><span class="ico" aria-hidden="true">▶</span>Practice</a>
+    <a href="#/specialties"><span class="ico" aria-hidden="true">✺</span>Specialties</a>
+    <a href="#/bank"><span class="ico" aria-hidden="true">☰</span>Bank</a>
+    <a href="#/settings"><span class="ico" aria-hidden="true">⚙</span>Settings</a>
+  </nav>
+  <p class="side-foot">Built from your SM1 &amp; SM2 notes. Progress stays in this browser.</p>
+</aside>
+<main id="view" tabindex="-1"></main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/core.js"></script>
+<script src="js/data/s1-foundations.js"></script>
+<script src="js/data/s2-cardioresp.js"></script>
+<script src="js/data/s2-msk.js"></script>
+<script src="js/data/s2-neuro.js"></script>
+<script src="js/data/s2-health.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
